@@ -1,0 +1,7 @@
+model:
+  type: resnet_gaf
+  pretrained: true
+training:
+  learning_rate: 0.0001
+  epochs: 50
+  phase1_epochs: 5

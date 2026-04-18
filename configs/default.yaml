@@ -1,0 +1,39 @@
+data:
+  tickers: [SPY, QQQ, AAPL, MSFT, NVDA, TSLA, AMZN, GOOGL, META, JPM, BTC-USD, ETH-USD]
+  period: 5y
+  window_size: 60
+  stride: 5
+  split: [0.70, 0.15, 0.15]
+  split_strategy: temporal         # never "random"
+  embargo: 60                      # equal to window_size
+  classes: [ascending_triangle, descending_triangle, symmetric_triangle, horizontal_range, none]
+  neutral_cap_ratio: 2.0           # cap none-class at 2× next-largest
+  seeds: [42, 123, 2024]
+
+labeling:
+  swing_prominence: 0.02           # fraction of window range
+  min_touches_per_trendline: 3
+  flat_slope_epsilon: 0.001        # normalized slope threshold
+  min_r_squared: 0.7
+
+images:
+  visual:
+    size: 224
+    channels: 3
+    mpf_style: yahoo
+  gaf:
+    method: summation              # or "both" for GASF+GADF 8-ch
+    channels: 4                    # one per OHLC
+    image_size: null               # null => native window_size resolution
+
+training:
+  batch_size: 32
+  patience: 5
+  scheduler: {factor: 0.5, patience: 3}
+  augmentation:
+    image_space: none              # flips/hue-jitter are semantic-unsafe
+    data_space_jitter: 0.001       # applied offline, OHLC-validity preserved
+
+reproducibility:
+  cudnn_deterministic: true
+  cudnn_benchmark: false

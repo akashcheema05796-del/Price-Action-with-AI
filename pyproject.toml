@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "price-action-cnn"
+version = "0.1.0"
+description = "Price Action Pattern Recognition via Custom CNN and Pretrained ResNet"
+authors = [
+    {name = "Claude"}
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "yfinance>=0.2.36",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "mplfinance>=0.12.10b0",
+    "scikit-learn>=1.3.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.66.0",
+    "tensorboard>=2.14.0",
+    "matplotlib>=3.7.0",
+    "pyarrow>=14.0.0",
+    "fastparquet>=2023.10.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.7.0",
+    "isort>=5.12.0",
+    "flake8>=6.1.0",
+    "pre-commit>=3.4.0",
+    "jupyter>=1.0.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --cov=src/price_action"
+testpaths = [
+    "tests",
+]
